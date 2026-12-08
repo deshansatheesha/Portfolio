@@ -36,6 +36,7 @@ const Nav = () => {
             <li><a href="#education" className="nav-link" onClick={closeMenu}>Education</a></li>
             <li><a href="#techstack" className="nav-link" onClick={closeMenu}>Skills</a></li>
             <li><a href="#projects" className="nav-link" onClick={closeMenu}>Projects</a></li>
+            <li><a href="#experience" className="nav-link" onClick={closeMenu}>Experience</a></li>
             <li><a href="#contact" className="nav-link" onClick={closeMenu}>Contact</a></li>
         </ul>
     </nav>

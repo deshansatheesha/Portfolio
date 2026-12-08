@@ -9,6 +9,7 @@ import './components/contact-section/contact.css'
 import './components/footer/footer.css'
 import './components/model/model.css'
 import './components/education-section/education.css'
+import './components/experience-section/experience.css'
 import './App.css'
 
 import Navbar from './components/navbar/navbar';
@@ -18,6 +19,7 @@ import Tech from './components/tech-section/tech';
 import Project from './components/project-section/project';
 import Contact from './components/contact-section/contact';
 import Education from './components/education-section/education';
+import Experience from './components/experience-section/experience';
 import Footer from './components/footer/footer';
 import Model from './components/model/model';
 
@@ -38,6 +40,7 @@ function App() {
             <Education/>
             <Tech/>
             <Project onProjectSelect={openProjectModal}/>
+            <Experience/>
             <Contact/>
             <Footer/>
             {selectedProject && (
