@@ -1,0 +1,128 @@
+.education-section {
+  background-color: #0b1220;
+  color: white;
+  padding: 70px 13%;
+}
+
+.education-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.education-subtitle {
+  color: #12bdff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.education-header h2 {
+  font-size: 42px;
+}
+
+.education-header h2 span {
+  color: #12bdff;
+}
+
+.education-timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.education-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, #12bdff 8%, #12bdff 92%, transparent);
+  transform: translateX(-50%);
+}
+
+.education-card {
+  position: relative;
+  width: calc(50% - 50px);
+  min-height: 220px;
+  background: #101a30;
+  border: 1px solid rgba(18, 189, 255, 0.15);
+  border-radius: 14px;
+  padding: 35px 28px 28px;
+  margin-bottom: 35px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.education-card:nth-child(odd) {
+  margin-right: auto;
+}
+
+.education-card:nth-child(even) {
+  margin-left: auto;
+}
+
+.education-card:last-child {
+  margin-bottom: 0;
+}
+
+.education-card:hover {
+  transform: translateY(-6px);
+  border-color: #12bdff;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+}
+
+.education-icon {
+  position: absolute;
+  top: 28px;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #101a30;
+  border: 2px solid #12bdff;
+  color: #12bdff;
+  font-size: 22px;
+  z-index: 2;
+}
+
+.education-card:nth-child(odd) .education-icon {
+  right: -79px;
+}
+
+.education-card:nth-child(even) .education-icon {
+  left: -79px;
+}
+
+.education-content {
+  text-align: left;
+}
+
+.education-period {
+  display: inline-block;
+  color: #12bdff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.education-content h3 {
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.education-content h4 {
+  color: #c4c4c4;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.education-content p {
+  color: #a9adb5;
+  font-size: 14px;
+  line-height: 1.7;
+}
