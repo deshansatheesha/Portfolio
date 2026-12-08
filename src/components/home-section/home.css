@@ -1,0 +1,110 @@
+.home-section {
+  background-color: #0b1220;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 40px 13% 50px 13%;
+  gap: 30px;
+}
+
+.title {
+  font-size: 48px;
+}
+
+.title span {
+  color: #12bdff;
+}
+
+.description {
+  color: #c4c4c4;
+  width: 75%;
+  text-align: justify;
+}
+
+.home-img img {
+  margin-left: 30px;
+  filter: drop-shadow(5px 5px 25px #12bdff);
+  width: 900px;
+  max-width: 100%;
+  animation: 4s ease 0s infinite normal none running hero;
+  border-radius: 15px;
+}
+
+@keyframes hero{
+  0%{
+    transform: translateY(0);
+  }
+   50%{
+    transform: translateY(-10px);
+  }
+   100%{
+    transform: translateY(0);
+  }
+}
+
+.social-icons {
+  margin: 18px 0;
+}
+
+ul.social-icons {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.social-icons li a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 18px;
+}
+
+.social-icons li {
+  margin-right: 15px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  border: 2px solid #12bdff;
+  padding: 6.5px 12px;
+}
+
+.social-icons li:hover {
+  background-color: #12bdff;
+  transition: all 0.3s ease 0s;
+}
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease 0s;
+}
+
+.hire-btn {
+  background-color: #12bdff;
+  color: black;
+  border: 2px solid #12bdff;
+  font-weight: bold;
+}
+
+.hire-btn:hover {
+  background-color: #0b1220;
+  color: white;
+}
+
+.cv-btn {
+  background-color: #0b1220;
+  border: 2px solid #12bdff;
+  color: white;
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.cv-btn:hover {
+  background-color: #12bdff;
+  color: black;
+}
+
+.home-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

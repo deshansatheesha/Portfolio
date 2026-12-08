@@ -1,0 +1,55 @@
+.about-section {
+  background-color: #101a30;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  gap: 50px;
+}
+
+.about-img img {
+  width: min(450px, 100%);
+  height: auto;
+  max-height: 400px;
+  object-fit: contain;
+  padding: 10px;
+}
+
+.about-content {
+  text-align: justify;
+  max-width: 600px;
+}
+
+.about-content h2 {
+  font-size: 33px;
+  text-align: start;
+}
+
+.about-content h2 > span {
+  color: #12bdff;
+}
+
+.about-content p {
+  color: #c4c4c4;
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+.about-content button {
+  margin-top: 30px;
+  font-size: 15px;
+  font-weight: bold;
+  border: 2px solid white;
+}
+
+.about-content button:hover {
+  background-color: #12bdff;
+  border: 2px solid #12bdff;
+}
+
+.about-content button > a {
+  text-decoration: none;
+  color: #0b1220;
+}
+
