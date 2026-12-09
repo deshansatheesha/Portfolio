@@ -1,33 +1,34 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './experience.css'
-
-const experiences = [
-    {
-        period: 'Current',
-        title: 'Full-Stack Development',
-        organization: 'Personal & Academic Projects',
-        description: 'Developing full-stack web applications through personal and academic projects, focusing on responsive user interfaces, backend functionality, and database integration.',
-        icon: 'fa-solid fa-laptop-code',
-    },
-    {
-        period: '2026',
-        title: 'Exhibitor – ICT EXPIRE 2026',
-        organization: 'University of Vavuniya',
-        description: 'Participated as an exhibitor, showcasing a project and sharing technical ideas with visitors while developing presentation and communication skills.',
-        icon: 'fa-solid fa-code',
-    },
-    {
-        period: '2025',
-        title: '2nd Place Winner – ICT EXPO 1.0',
-        organization: 'University of Vavuniya',
-        description: 'Participated in ICT EXPO 1.0 and achieved 2nd place, demonstrating technical knowledge, creativity, and teamwork.',
-        icon: 'fa-solid fa-laptop-code',
-    },
-]
+import { supabase } from '../../lib/supabase'
 
 const Experience = () => {
     const timelineRef = useRef(null)
     const trackRef = useRef(null)
+
+    const [experience, setExperience] = useState([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState('')
+
+    useEffect(() => {
+        const getExperience = async () => {
+            const {data,error} = await supabase
+                .from('experience')
+                .select('*')
+                .order('created_at', { ascending: false })
+
+            if(error){
+                setError(error.message)
+            }
+            else{
+                setExperience(data)
+            }
+
+            setLoading(false)
+        }
+
+        getExperience()
+    },[])
 
     useEffect(() => {
         const timeline = timelineRef.current
@@ -49,7 +50,7 @@ const Experience = () => {
 
             if (
                 reducedMotion.matches ||
-                experiences.length < 2 ||
+                experience.length < 2 ||
                 track.scrollWidth <= timeline.clientWidth
             ) {
                 return
@@ -125,24 +126,24 @@ const Experience = () => {
             window.removeEventListener('resize', handleResize)
             reducedMotion.removeEventListener('change', configureLoop)
         }
-    }, [])
+    })
 
     const renderCard = (experience, index, isClone = false) => (
-        <article
-            className={`experience-card${isClone ? ' experience-card-clone' : ''}`}
-            key={isClone ? `clone-${index}` : `original-${index}`}
-            aria-hidden={isClone ? 'true' : undefined}
-        >
-            <div className="experience-icon" aria-hidden="true">
-                <i className={experience.icon}></i>
-            </div>
-            <div className="experience-content">
-                <span className="experience-period">{experience.period}</span>
-                <h3>{experience.title}</h3>
-                <h4>{experience.organization}</h4>
-                <p>{experience.description}</p>
-            </div>
-        </article>
+            <article
+                    className={`experience-card${isClone ? ' experience-card-clone' : ''}`}
+                    key={isClone ? `clone-${index}` : `original-${index}`}
+                    aria-hidden={isClone ? 'true' : undefined}
+                >
+                    <div className="experience-icon" aria-hidden="true">
+                        <i className={experience.icon}></i>
+                    </div>
+                    <div className="experience-content">
+                        <span className="experience-period">{experience.period}</span>
+                        <h3>{experience.title}</h3>
+                        <h4>{experience.organization}</h4>
+                        <p>{experience.description}</p>
+                    </div>
+            </article>
     )
 
     return(
@@ -151,11 +152,19 @@ const Experience = () => {
             <p className="experience-subtitle">PROFESSIONAL JOURNEY</p>
             <h2>My <span>Experience</span></h2>
         </div>
+        <div className="information">
+            {loading && <div className="information-msg">Loading Experience Details...</div>}
 
+                {error && <div className="information-msg">{error}</div>}
+
+                {!loading && !error && experience.length === 0 && (
+                    <div className="information-msg">No Experience Details Available.</div>
+                )}
+        </div>
         <div className="experience-timeline" ref={timelineRef}>
             <div className="experience-track" ref={trackRef}>
-                {experiences.map((experience, index) => renderCard(experience, index))}
-                {experiences.map((experience, index) => renderCard(experience, index, true))}
+                {experience.map((experience, index) => renderCard(experience, index))}
+                {experience.map((experience, index) => renderCard(experience, index, true))}
             </div>
         </div>
     </section>
