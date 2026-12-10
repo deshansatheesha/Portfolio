@@ -1,7 +1,32 @@
 import './project.css'
-import portfolioProject from './projectData'
+import { useEffect, useState } from 'react'
+import { supabase } from '../../lib/supabase'
 
-const Project = ({ onProjectSelect }) => {
+const Project = ({onProjectSelect}) => {
+    const [projects, setProjects] = useState([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState('')
+
+    useEffect(() => {
+        const getProjects = async () => {
+            const {data,error} = await supabase
+                .from('projects')
+                .select('*')
+                .order('created_at', { ascending: false })
+
+            if(error){
+                setError(error.message)
+            }
+            else{
+                setProjects(data)
+            }
+
+            setLoading(false)
+        }
+
+        getProjects()
+    },[])
+
     return (
         <section className="projects-section" id="projects">
 
@@ -11,16 +36,25 @@ const Project = ({ onProjectSelect }) => {
             <p>Explore my projects and discover how they work.</p>
         </div>
 
+         <div className="information">
+            {loading && <div className="information-msg">Loading Projects...</div>}
+
+                {error && <div className="information-msg">{error}</div>}
+
+                {!loading && !error && projects.length === 0 && (
+                    <div className="information-msg">No Projects Available.</div>
+                )}
+        </div>
+
         <div className="projects-cards">
 
-            {/* Project 1 */}
-
-            <article className="projects-card-box">
+            {projects.map((portfolioProject) => (
+                   <article className="projects-card-box" key={portfolioProject.id}>
 
                 <div className="project-image-wrapper">
                     <img src={portfolioProject.image}
                         className="img-projects"
-                        alt="Personal Portfolio preview"/>
+                        alt={portfolioProject.title}/>
 
                     <span className="project-open-icon" onClick={(event) => onProjectSelect(portfolioProject, event.currentTarget)}>
                         <i className="fa-solid fa-arrow-up-right-from-square"></i>
@@ -28,21 +62,21 @@ const Project = ({ onProjectSelect }) => {
                 </div>
 
                 <div className="projects-desc">
-                    <span className="project-category">Frontend Development</span>
+                    <span className="project-category">{portfolioProject.category}</span>
 
-                    <h4>Personal Portfolio</h4>
+                    <h4>{portfolioProject.title}</h4>
 
                     <p>
-                        A personal portfolio showcasing my skills,
-                        technologies, projects, and contact information.
+                       {portfolioProject.shortdes}
                     </p>
                 </div>
 
                 <div className="project-tech">
-                    <span className="tech-tag">HTML</span>
-                    <span className="tech-tag">CSS</span>
-                    <span className="tech-tag">JavaScript</span>
+                    {portfolioProject.technologies.map((tech, index) => (
+                        <span className="tech-tag" key={index}>{tech}</span>
+                    ))}
                 </div>
+                    
 
                 <div className="projects-buttons">
                     <button
@@ -55,6 +89,7 @@ const Project = ({ onProjectSelect }) => {
                 </div>
 
             </article>
+            ))} 
             
         </div>
 
