@@ -1,7 +1,64 @@
 import './contact.css'
 import ContactImage from '../../assets/contact-us.png'
+import { useState } from 'react'
+import { supabase } from '../../lib/supabase'
 
 const Contact = () => {
+
+    const [error, setError] = useState('')
+    const [success, setSuccess] = useState('')
+    const [loading, setLoading] = useState(false)
+    const [formData, setFormData] = useState({
+            name: '',
+            email: '',
+            subject: '',
+            message: ''
+        })
+
+    const handleChange = (e) => {
+        const { name, value } = e.target
+
+        setFormData((previousData) => ({
+            ...previousData,
+            [name]: value
+        }))
+    }
+    
+     const handleSubmit = async (e) => {
+            e.preventDefault()
+            setError('')
+            setSuccess('')
+            setLoading(true)
+
+            let result = await supabase
+                    .from('contact')
+                    .insert([formData])
+
+            setLoading(false)
+    
+            if (result.error) {
+                setError(result.error.message)
+                setTimeout(() => {
+                    setError('')
+                }, 3000)
+                return
+            }
+
+            setSuccess('Your message has been sent successfully!')
+
+            setTimeout(() => {
+                setSuccess('')
+            }, 3000)
+    
+            setFormData({
+                name: '',
+                email: '',
+                subject: '',
+                message: ''
+            })
+    
+        }
+
     return(
         <section className="contact-section" id="contact">
 
@@ -46,7 +103,7 @@ const Contact = () => {
 
                     <h3>Send Me a Message</h3>
 
-                    <form action="#" method="POST">
+                    <form onSubmit={handleSubmit}>
 
                         <div className="form-row">
 
@@ -57,8 +114,10 @@ const Contact = () => {
                                     id="name"
                                     name="name"
                                     placeholder="Enter your name"
+                                    value={formData.name}
+                                    onChange={handleChange}
                                     required/>
-                            </div>
+                                </div>
 
                             <div className="form-group">
                                 <label htmlFor="email">Your Email</label>
@@ -67,6 +126,8 @@ const Contact = () => {
                                     id="email"
                                     name="email"
                                     placeholder="Enter your email"
+                                    value={formData.email}
+                                    onChange={handleChange}
                                     required/>
                             </div>
 
@@ -79,6 +140,8 @@ const Contact = () => {
                                 id="subject"
                                 name="subject"
                                 placeholder="What is this about?"
+                                value={formData.subject}
+                                onChange={handleChange}
                                 required/>
                         </div>
 
@@ -89,18 +152,22 @@ const Contact = () => {
                                 name="message"
                                 rows="5"
                                 placeholder="Tell me about your project..."
+                                value={formData.message}
+                                onChange={handleChange}
                                 required></textarea>
                         </div>
 
                         <button type="submit" className="submit-btn">
                             Send Message
-                        
                         </button>
+
+                        {error && <p className="submit-error">{error}</p>}
+                        {loading && <p className="submit-success">Sending...</p>}
+                        {!loading && success && <p className="submit-success">{success}</p>}
 
                     </form>
 
                 </div>
-
             </div>
         </div>
 

@@ -362,6 +362,22 @@
     color: #12bdff;
 }
 
+.submit-success{
+    background: #266f29;
+    padding: 10px 30px;
+    text-align: center;
+    margin-top: 10px;
+    border-radius: 8px;
+}
+
+.submit-error{
+    background: #b40909;
+    padding: 10px 30px;
+    text-align: center;
+    margin-top: 10px;
+    border-radius: 8px;
+}
+
 
 @media (max-width: 900px) {
 
