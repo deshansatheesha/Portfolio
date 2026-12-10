@@ -3,7 +3,7 @@
 A personal portfolio website showcasing my education, experience,
 technical skills, projects, and development journey.
 
-🌐 **Live Website:** [Visit My Portfolio](YOUR_PORTFOLIO_URL)
+🌐 **Live Website:** [Visit My Portfolio](https://deshansatheesha.github.io/Portfolio/)
 
 ## 📸 Preview
 

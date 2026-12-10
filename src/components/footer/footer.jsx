@@ -16,7 +16,7 @@ const Footer = () => {
     return(
         <>
         <footer>
-            <p>&copy 2026 All rights reserved.</p>
+            <p>© 2026 All rights reserved.</p>
             <p>Designed and Developed by <span>Deshan Satheesha</span></p>
         </footer>
 
