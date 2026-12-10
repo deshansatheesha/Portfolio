@@ -4,7 +4,7 @@ import Pic from '../../assets/pic.png'
 import { useEffect, useRef } from 'react';
 import Typed from 'typed.js';
 
-const Home = () => {
+const Home = ({ socialLinks }) => {
     const typedElement = useRef(null);
 
     useEffect(() => {
@@ -38,22 +38,22 @@ const Home = () => {
 
                 <ul className="social-icons">
                     <li>
-                        <a href="https://www.facebook.com/share/1NwYmFLehK/" target="_blank"> <i className="fa-brands fa-facebook"></i></a>
+                        <a href={socialLinks.find(link => link.name === 'facebook')?.url} target="_blank"> <i className="fa-brands fa-facebook"></i></a>
                     </li>
                     <li>
-                        <a href="https://www.linkedin.com/in/deshan-satheesha" target="_blank"> <i className="fa-brands fa-linkedin"></i></a>
+                        <a href={socialLinks.find(link => link.name === 'linkedin')?.url} target="_blank"> <i className="fa-brands fa-linkedin"></i></a>
                     </li>
                     <li>
-                        <a href="https://www.instagram.com/deshan_s_wijesinghe" target="_blank"> <i className="fa-brands fa-instagram"></i></a>
+                        <a href={socialLinks.find(link => link.name === 'instagram')?.url} target="_blank"> <i className="fa-brands fa-instagram"></i></a>
                     </li>
                     <li>
-                        <a href="https://github.com/deshansatheesha" target="_blank"> <i className="fa-brands fa-github"></i></a>
+                        <a href={socialLinks.find(link => link.name === 'github')?.url} target="_blank"> <i className="fa-brands fa-github"></i></a>
                     </li>
                 </ul>
 
                 <div className="home-buttons">
                     <a href="#contact" target="_blank"> <button className="btn hire-btn">Hire Me</button></a>
-                    <a href="./assets/my resume/my resume.pdf" download> <button className="btn cv-btn">Download CV</button></a>
+                    <a href={socialLinks.find(link => link.name === 'cv')?.url} target="_blank" download> <button className="btn cv-btn">Download CV</button></a>
                 </div>
             </div>
 

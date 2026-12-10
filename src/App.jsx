@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useRef, useState, useEffect } from 'react'
 import './index.css'
 import './components/navbar/navbar.css'
 import './components/home-section/home.css'
@@ -23,6 +23,8 @@ import Experience from './components/experience-section/experience';
 import Footer from './components/footer/footer';
 import Model from './components/model/model';
 
+import { supabase } from './lib/supabase'
+
 function App() {
     const [selectedProject, setSelectedProject] = useState(null);
     const projectTriggerRef = useRef(null);
@@ -32,16 +34,35 @@ function App() {
     }, []);
     const closeProjectModal = useCallback(() => setSelectedProject(null), []);
 
+    const [socialLinks, setSocialLinks] = useState([])
+
+    useEffect(() => {
+        const fetchLinks = async () => {
+            const { data, error } = await supabase
+                .from('sociallinks')
+                .select('*')
+
+            if (error) {
+                console.error(error)
+                return
+            }
+
+            setSocialLinks(data)
+        }
+
+        fetchLinks()
+    }, [])
+
     return(
         <>
             <Navbar/>
-            <Home/>
+            <Home socialLinks={socialLinks}/>
             <About/>
             <Education/>
             <Tech/>
             <Project onProjectSelect={openProjectModal}/>
             <Experience/>
-            <Contact/>
+            <Contact socialLinks={socialLinks}/>
             <Footer/>
             {selectedProject && (
                 <Model

@@ -3,7 +3,7 @@ import ContactImage from '../../assets/contact-us.png'
 import { useState } from 'react'
 import { supabase } from '../../lib/supabase'
 
-const Contact = () => {
+const Contact = ({socialLinks}) => {
 
     const [error, setError] = useState('')
     const [success, setSuccess] = useState('')
@@ -84,15 +84,17 @@ const Contact = () => {
                         
                         <div className="email-info">
                             <div className="email-label">Email:</div>
-                            <a href="mailto:contact@deshansatheesha.me" className="email-link">contact@deshansatheesha.me</a>
+                            <a href={`mailto:${socialLinks.find(link => link.name === 'email')?.url}`} className="email-link">
+                                {socialLinks.find(link => link.name === 'email')?.url}
+                            </a>
                         </div>
 
                         <div className="social-header">FIND WITH ME</div>
                         <div className="social-links">
                             <div className="icon-group">
-                                <a href="https://www.linkedin.com/in/deshan-satheesha" target="_blank" className="icon"><i className="fab fa-linkedin-in"></i></a>
-                                <a href="https://github.com/deshansatheesha" target="_blank" className="icon"><i className="fab fa-github"></i></a>
-                                <a href="https://deshansatheesha.me" target="_blank" className="icon"><i className="fa-solid fa-earth-americas"></i></a>
+                                <a href={socialLinks.find(link => link.name === 'linkedin')?.url} target="_blank" className="icon"><i className="fab fa-linkedin-in"></i></a>
+                                <a href={socialLinks.find(link => link.name === 'github')?.url} target="_blank" className="icon"><i className="fab fa-github"></i></a>
+                                <a href={socialLinks.find(link => link.name === 'website')?.url} target="_blank" className="icon"><i className="fa-solid fa-earth-americas"></i></a>
                             </div>
                         </div>
                     </div>
