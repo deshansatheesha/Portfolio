@@ -33,3 +33,14 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+.information{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.information-msg{
+  background: #1c263b;
+  padding: 10px 30px;
+  border-radius: 8px;
+}
