@@ -5,9 +5,35 @@ technical skills, projects, and development journey.
 
 🌐 **Live Website:** [Visit My Portfolio](https://deshansatheesha.github.io/Portfolio/)
 
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)](https://deshansatheesha.github.io/Portfolio/)
+
 ## 📸 Preview
 
 ![Portfolio Preview](./Images/portfolio.png)
+
+## 📸 About Section
+
+![About Section](./Images/aboutme.png)
+
+## 📸 Education Section
+
+![Education Section](./Images/education.png)
+
+## 📸 Tech Stack Section
+
+![Tech Stack Section](./Images/techstack.png)
+
+## 📸 Projects Section
+
+![Projects Section](./Images/projects.png)
+
+## 📸 Experience Section
+
+![Experience Section](./Images/experiences.png)
+
+## 📸 Contact Section
+
+![Contact Section](./Images/contact.png)
 
 ## ✨ Features
 

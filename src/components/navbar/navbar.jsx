@@ -17,7 +17,7 @@ const Nav = () => {
 
     return(
         <nav>
-        <h1><a href="/">Portfolio</a></h1>
+        <h1><a href="/Portfolio">Portfolio</a></h1>
         <button
             className={`hamburger${menuOpen ? ' active' : ''}`}
             id="hamburger"
