@@ -12,6 +12,7 @@ const Education = () => {
             const { data, error } = await supabase
                 .from('education')
                 .select('*')
+                .order('display_order', { ascending: true });
 
             if (error) {
                 setError(error.message)
@@ -47,11 +48,7 @@ const Education = () => {
                     <article className="education-card" key={item.id}>
 
                         <div className="education-icon">
-                            <i className={
-                                item.education_level.toLowerCase().includes('higher')
-                                    ? 'fa-solid fa-graduation-cap'
-                                    : 'fa-solid fa-school'
-                            }></i>
+                            <i className={item.icon}></i>
                         </div>
 
                         <div className="education-content">

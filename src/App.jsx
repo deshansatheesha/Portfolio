@@ -39,7 +39,7 @@ function App() {
     useEffect(() => {
         const fetchLinks = async () => {
             const { data, error } = await supabase
-                .from('sociallinks')
+                .from('social_links')
                 .select('*')
 
             if (error) {

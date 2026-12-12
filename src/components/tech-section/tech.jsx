@@ -6,14 +6,17 @@ const Tech = () => {
     const [activeCategory, setActiveCategory] = useState('Frontend');
 
     const [techStack, setTechStack] = useState([])
+    const [techStack_categories, setTechStack_categories] = useState([])
         const [loading, setLoading] = useState(true)
         const [error, setError] = useState('')
     
         useEffect(() => {
             const getTechStack = async () => {
                 const {data,error} = await supabase
-                    .from('techstack')
+                    .from('tech_stack')
                     .select('*')
+                    .order('display_order', { ascending: true });
+                    
     
                 if(error){
                     setError(error.message)
@@ -26,6 +29,27 @@ const Tech = () => {
             }
     
             getTechStack()
+        },[])
+
+         useEffect(() => {
+            const getTechStack_categories = async () => {
+                const {data,error} = await supabase
+                    .from('techstack_categories')
+                    .select('*')
+                    .order('display_order', { ascending: true });
+                    
+    
+                if(error){
+                    setError(error.message)
+                }
+                else{
+                    setTechStack_categories(data)
+                }
+    
+                setLoading(false)
+            }
+    
+            getTechStack_categories()
         },[])
 
     return(
@@ -49,15 +73,15 @@ const Tech = () => {
                 )}
         </div>
 
-        <div className="category-tabs">
-            {[...new Set(techStack.map(tech => tech.category))].map(category => (
+            <div className="category-tabs">
+            {techStack_categories.map(category => (
                 <button
-                    key={category}
+                    key={category.category}
                     type="button"
-                    className={`tab-btn${activeCategory === category ? ' active' : ''}`}
-                    onClick={() => setActiveCategory(category)}
+                    className={`tab-btn${activeCategory === category.category ? ' active' : ''}`}
+                    onClick={() => setActiveCategory(category.category)}
                 >
-                    {category}
+                    {category.category}
                 </button>
             ))}
         </div>
@@ -78,7 +102,7 @@ const Tech = () => {
                         .map(tech => (
                             <div className="tech-card" key={tech.id}>
                                 <div className="tech-icon">
-                                    {tech.image && <img src={tech.image} alt={tech.title} />}
+                                    {tech.image && <img src={tech.image} style={{filter:tech.title === 'GitHub' ? 'invert(1)' : 'none'}} alt={tech.title} />}
                                 </div>
                                 <div className="tech-name">{tech.title}</div>
                                 <div className="tech-level">{tech.level}</div>

@@ -52,7 +52,7 @@ const Home = ({ socialLinks }) => {
                 </ul>
 
                 <div className="home-buttons">
-                    <a href="#contact" target="_blank"> <button className="btn hire-btn">Hire Me</button></a>
+                    <a href="#contact"> <button className="btn hire-btn">Hire Me</button></a>
                     <a href={socialLinks.find(link => link.name === 'cv')?.url} target="_blank" download> <button className="btn cv-btn">Download CV</button></a>
                 </div>
             </div>

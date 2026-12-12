@@ -5,10 +5,10 @@ const Model = ({ project, onClose, returnFocusRef }) => {
     const closeButtonRef = useRef(null);
     const dialogRef = useRef(null);
     const [activeImageIndex, setActiveImageIndex] = useState(0);
-    const images = project?.images?.length
-        ? project.images
+    const project_images = project?.project_images?.length
+        ? project.project_images
         : project?.image ? [project.image] : [];
-    const imageCount = images.length;
+    const imageCount = project_images.length;
 
     useLayoutEffect(() => {
         if (!project) return undefined;
@@ -88,7 +88,7 @@ const Model = ({ project, onClose, returnFocusRef }) => {
             <div className="project-modal-image">
                 <div className="project-slider">
                     <div className="project-slides">
-                        {images.map((image, index) => (
+                        {project_images.map((image, index) => (
                             <img
                                 className={`project-slide${index === activeImageIndex ? ' active' : ''}`}
                                 src={image}
@@ -119,7 +119,7 @@ const Model = ({ project, onClose, returnFocusRef }) => {
                                 {activeImageIndex + 1} / {imageCount}
                             </span>
                             <div className="project-slider-dots" role="group" aria-label="Choose a project image">
-                                {images.map((image, index) => (
+                                {project_images.map((image, index) => (
                                     <button
                                         className={`project-slider-dot${index === activeImageIndex ? ' active' : ''}`}
                                         type="button"
@@ -141,9 +141,9 @@ const Model = ({ project, onClose, returnFocusRef }) => {
 
                 <h2 id="modalTitle">{project?.title}</h2>
 
-                <p id="modalDescription">{project?.description}</p>
+                <p id="modalDescription">{project?.model_description}</p>
 
-                {project?.date && <div className="modal-date">{project.date}</div>}
+                {project?.project_date && <div className="modal-date">{project.project_date}</div>}
                 {project?.purpose && <div className="modal-date">{project.purpose}</div>}
 
                 <div className="modal-detail-section">
@@ -174,11 +174,11 @@ const Model = ({ project, onClose, returnFocusRef }) => {
 
                 <div className="project-modal-buttons">
 
-                    {project?.live && (
+                    {project?.demo_url && (
                         <a
                             id="modalLive"
                             className="modal-live-btn"
-                            href={project.live}
+                            href={project.demo_url}
                             target="_blank"
                             rel="noopener noreferrer">
                             Live Demo
@@ -186,11 +186,11 @@ const Model = ({ project, onClose, returnFocusRef }) => {
                         </a>
                     )}
 
-                    {project?.github && (
+                    {project?.github_url && (
                         <a
                             id="modalGithub"
                             className="modal-github-btn"
-                            href={project.github}
+                            href={project.github_url}
                             target="_blank"
                             rel="noopener noreferrer">
                             Source Code

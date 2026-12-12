@@ -15,7 +15,7 @@ const Experience = () => {
             const {data,error} = await supabase
                 .from('experience')
                 .select('*')
-                .order('created_at', { ascending: false })
+                .order('display_order', { ascending: true });
 
             if(error){
                 setError(error.message)

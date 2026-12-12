@@ -16,17 +16,21 @@
   justify-items: center;
   gap: 50px;
   text-align: center;
+  align-items: stretch;
 }
 
 .projects-card-box {
-  width: 100%;
-  max-width: 400px;
-  padding: 0 0 33px 0;
-  background: #101a30;
+    width: 100%;
+    max-width: 400px;
+    padding: 0 0 33px 0;
+    background: #101a30;
     border: 1px solid rgba(18, 189, 255, 0.15);
-  border-radius: 12px;
-  box-shadow: 3px 5px 20px #1b1d1e;
-  transition: all 0.5s ease 0s;
+    border-radius: 12px;
+    box-shadow: 3px 5px 20px #1b1d1e;
+    transition: all 0.5s ease 0s;
+
+    display: flex;
+    flex-direction: column;
 }
 
 .projects-card-box:hover {
@@ -53,11 +57,11 @@
 }
 
 .projects-buttons {
-  margin-top: 25px;
-  display: flex;
-  padding-left: 20px;
-  justify-content: flex-start;
-  align-items: center;
+    margin-top: auto;
+    display: flex;
+    padding-left: 20px;
+    justify-content: flex-start;
+    align-items: center;
 }
 
 .projects-buttons button {

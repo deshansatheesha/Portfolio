@@ -12,7 +12,7 @@ const Project = ({onProjectSelect}) => {
             const {data,error} = await supabase
                 .from('projects')
                 .select('*')
-                .order('created_at', { ascending: false })
+                .order('display_order', { ascending: true });
 
             if(error){
                 setError(error.message)
@@ -52,7 +52,7 @@ const Project = ({onProjectSelect}) => {
                    <article className="projects-card-box" key={portfolioProject.id}>
 
                 <div className="project-image-wrapper">
-                    <img src={portfolioProject.image}
+                    <img src={portfolioProject.front_image}
                         className="img-projects"
                         alt={portfolioProject.title}/>
 
@@ -67,7 +67,7 @@ const Project = ({onProjectSelect}) => {
                     <h4>{portfolioProject.title}</h4>
 
                     <p>
-                       {portfolioProject.shortdes}
+                       {portfolioProject.front_description}
                     </p>
                 </div>
 

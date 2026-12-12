@@ -10,13 +10,13 @@ const About = () => {
             </div>
             
             <div className="about-content">
-                <h2>Building the future Technological World,<span>one line at a time</span></h2>
-                <p>I'm a passionate developer with expertise in creating robust, scalable applications. My journey
-                        in software development has equipped me with a deep understanding of both frontend and backend
-                        technologies.</p><br/>
-                <p>I believe in writing clean, maintainable code and creating user experiences that are both
-                        beautiful and functional. Every project is an opportunity to learn, innovate, and push
-                        boundaries.</p>
+                <h2>Building Interactive Experiences Through<span> Creativity & Technology</span></h2><br/>
+                <p>I'm an Information and Communication Technology undergraduate at the University of Vavuniya, Sri Lanka, passionate about software development and emerging technologies.
+
+                    Through personal projects and continuous learning, </p><p>I'm building my skills in frontend and backend development.I enjoy turning ideas into practical applications while exploring new technologies in AI, Machine Learning, and Cybersecurity.
+
+</p><p>My goal is to grow as a full-stack developer, keep learning, and create meaningful digital solutions that make a difference..</p><br/>
+                
             </div>
         </section>
     );
